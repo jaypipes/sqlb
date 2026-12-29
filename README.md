@@ -349,6 +349,20 @@ arguments. `sqlb` handles the SQL string construction for you as well as the
 slice of query arguments, allowing you to write custom query code in a more
 natural and efficient manner.
 
+## Benchmarks
+
+The article query benchmarks compare manual string concatenation with `sqlb`,
+both with and without an author filter.
+
+```sh
+go test -bench=SelectArticles -benchmem ./benchmark
+```
+
+The tests check that both approaches produce the same SQL and arguments.
+The benchmarks measure the time and allocations required to construct and
+render each query. Table metadata is prepared in advance, and no database
+connection is required.
+
 ## License
 
 `sqlb` is licensed under the Apache license version 2. See the
