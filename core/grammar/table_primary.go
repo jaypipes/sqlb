@@ -41,7 +41,7 @@ type TablePrimary struct {
 
 func (p *TablePrimary) ArgCount(count *int) {
 	if p.DerivedTable != nil {
-		p.DerivedTable.Subquery.QueryExpression.ArgCount(count)
+		p.DerivedTable.Subquery.ArgCount(count)
 	}
 }
 
