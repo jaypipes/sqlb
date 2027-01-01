@@ -100,3 +100,27 @@ q := sqlb.Select(c).Join(a, sqlb.Equal(commentsArticleId, articlesId))
 q.Join(subq, sqlb.Equal(articlesAuthor, subq.C("id")))
 q.OrderBy(commentsCreatedOn.Desc())
 ```
+
+## Selecting a scalar subquery
+
+To include one value per user in the select list, call `Scalar()` on the
+inner selection. Passing the selection directly to `Select` still puts a
+derived table in `FROM`.
+
+```go
+users, articles := m.T("users"), m.T("articles")
+count := sqlb.Select(articles.Count()).
+    Where(sqlb.Equal(articles.C("author"), users.C("id")))
+q := sqlb.Select(users.C("id"), count.Scalar().As("article_count"))
+```
+
+```sql
+SELECT users.id,
+       (SELECT COUNT(*) FROM articles WHERE articles.author = users.id) AS article_count
+FROM users
+```
+
+`Scalar()` requires exactly one selected column and panics on an invalid
+select list. Use `ScalarE()` to check the error. Ensure the query returns at
+most one row, for example with an aggregate as above or with
+`OrderBy(...).Limit(1)`.

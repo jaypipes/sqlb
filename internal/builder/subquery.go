@@ -17,6 +17,6 @@ func (b *Builder) doSubquery(
 	curarg *int,
 ) {
 	b.WriteString(symbol.LeftParen)
-	b.doQueryExpression(&el.QueryExpression, qargs, curarg)
+	b.doCursorSpecification(el.CursorSpecification(), qargs, curarg)
 	b.WriteString(symbol.RightParen)
 }

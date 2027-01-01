@@ -63,6 +63,14 @@ func NonParenthesizedValueExpressionPrimaryFromAny(
 		return &grammar.NonParenthesizedValueExpressionPrimary{
 			ScalarSubquery: v,
 		}
+	case *grammar.CursorSpecification:
+		return &grammar.NonParenthesizedValueExpressionPrimary{
+			ScalarSubquery: &grammar.Subquery{
+				QueryExpression: v.Query,
+				OrderBy:         v.OrderBy,
+				Limit:           v.Limit,
+			},
+		}
 	case *grammar.QueryExpression:
 		return &grammar.NonParenthesizedValueExpressionPrimary{
 			ScalarSubquery: &grammar.Subquery{
